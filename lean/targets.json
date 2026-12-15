@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0678fc732dd33c6f6b84e8c79de676419804f83bbbee2d5a4b5e8d63174fb736",
-      "source": {
-        "revision": "c27abc3cc24637c7fb69a2b973323c9d2727b431",
-        "path": "README.md",
-        "sha256": "d9b58719f283491f724b8dd34bcbb105614060a28aabb6aa5561e71b93d0dab8",
-        "authors": [
-          "Tibor Szabó"
-        ],
-        "locator": "Intersection properties of subsets of integers, author PDF, Section 6, p. 22, question on the linear upper error term.",
-        "prior_credit": "Szabó posed the linear upper-bound question and recorded a construction giving the matching quadratic lower bound up to a linear term. Jensen Kohlmeyer and Liam Kruer answered the question in Theorem 1.1 of their 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided bound."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$, let $N_1(n)$ be the maximum size of a family of distinct subsets of $\\{1,\\ldots,n\\}$ in which the intersection of any two distinct members is a nonempty arithmetic progression. Is it true that $N_1(n)\\le n^2/2+O(n)$ as $n\\to\\infty$? Equivalently, do there exist a real constant $C\\ge 0$ and a positive integer $n_0$ such that\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\n$$\nfor every integer $n\\ge n_0$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 272 题中 Szabó 的等差数列交集线性余项问题",
           "value": "这一目标精确记录 Szabó 对两两交集为非空等差数列的集族所问的更强上界，并把后续解答所覆盖的单侧估计写成可核对的形式命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "只约束不同成员，单点交集通过，空交集失败，空族和单成员族始终满足异对条件。",
+        "correspondence": {
+          "conclusion": "从某个正阈值起，所有可行族的基数由 n²/2+Cn 统一控制，其中 C 为非负实常数。",
+          "correspondence": "有限可行族中达到 N₁(n) 的族给出全称上界到最大值上界的方向。反向由所有可行族的大小至多 N₁(n) 得到。正公差表示包含单点，因此两种表述的可行族完全相同。",
+          "definitions": "电子第 3 页 Definition 1 规定底集为 {1,…,n}，不同成员的交集是非空等差数列。Lean 用闭区间的任意有限子集、有限集族和正公差有限像表达这些对象。",
+          "hypotheses": "n 为正整数。每个族成员包含于底集，且每对不同成员的交集均合格。允许全族没有共同点。",
+          "reviewer": "site-review-2PGKtoJgBHlDiodSyc8a6dtUkJkDocJR2xQg1t4RQjM",
+          "scope": "Erdős 第 272 题中 Szabó 的单侧线性余项子问。书面定理及固定 Lean 解答都覆盖任意可行族。",
+          "source_statement": "Szabó《Intersection properties of subsets of integers》作者稿电子第 22 页，第 6 节接续第 21 页段落中的第二问：“Is it true that N₁ ≤ n²/2 + O(n)?”"
+        },
+        "dependencies": "冻结 Target.lean 仅导入 Mathlib，利用有限集、闭区间、范围、像、交与自然数及实数算术。外部固定声明用于来源与归功。",
+        "domains": "正规模为自然数，集族为 Finset (Finset ℕ)，交集的首项、公差和长度为自然数，上界常数和不等式在实数中。",
+        "evidence": {
+          "audit_sha256": "f248bdf5cd6809fa26352b5664502b063b899fb37503322539030335a0018dfb",
+          "owner_pull_request": 2,
+          "proposal_sha256": "107c0a0a4ac464d4bf022156b75b3883a27be06220c430f24d2f4ff7326cd7d0"
+        },
+        "nonvacuity": "每个正规模都有共同点构造，大小为 n(n−1)/2+1。任意选取的正阈值都留下无穷多个规模。",
+        "preparer": "site-publication-c27abc3cc24637c7fb69a2b973323c9d2727b431",
+        "reviewer": "site-review-2PGKtoJgBHlDiodSyc8a6dtUkJkDocJR2xQg1t4RQjM",
+        "source_sha256": "d9b58719f283491f724b8dd34bcbb105614060a28aabb6aa5561e71b93d0dab8",
+        "target_digest": "0678fc732dd33c6f6b84e8c79de676419804f83bbbee2d5a4b5e8d63174fb736"
+      },
+      "source": {
+        "authors": [
+          "Tibor Szabó"
+        ],
+        "locator": "Intersection properties of subsets of integers, author PDF, Section 6, p. 22, question on the linear upper error term.",
+        "path": "README.md",
+        "prior_credit": "Szabó posed the linear upper-bound question and recorded a construction giving the matching quadratic lower bound up to a linear term. Jensen Kohlmeyer and Liam Kruer answered the question in Theorem 1.1 of their 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided bound.",
+        "revision": "c27abc3cc24637c7fb69a2b973323c9d2727b431",
+        "sha256": "d9b58719f283491f724b8dd34bcbb105614060a28aabb6aa5561e71b93d0dab8"
+      },
+      "state": "ready",
+      "target_digest": "0678fc732dd33c6f6b84e8c79de676419804f83bbbee2d5a4b5e8d63174fb736"
     }
   }
 }
