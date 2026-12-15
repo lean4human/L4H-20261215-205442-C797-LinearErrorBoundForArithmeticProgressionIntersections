@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "2eec45d79cd6ee807c72ce2e0823dc85f8ab2e1bcdb375695e2c2969dcf1588c",
       "source": {
-        "revision": "7df89582ac2955ee5e7e72f00af6bb01e27911b5",
+        "revision": "bd0148b08b0a35037641769cf28a4678055116cc",
         "path": "README.md",
-        "sha256": "084c865b8c957e8043db629456a44f63c4093e9c799a7b75fe59e14713b24236",
+        "sha256": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad",
         "authors": [
           "Tibor Szabó"
         ],
