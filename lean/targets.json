@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-205442-C797-LinearErrorBoundForArithmeticProgressionIntersections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2eec45d79cd6ee807c72ce2e0823dc85f8ab2e1bcdb375695e2c2969dcf1588c",
+      "source": {
+        "revision": "7df89582ac2955ee5e7e72f00af6bb01e27911b5",
+        "path": "README.md",
+        "sha256": "084c865b8c957e8043db629456a44f63c4093e9c799a7b75fe59e14713b24236",
+        "authors": [
+          "Tibor Szabó"
+        ],
+        "locator": "Intersection properties of subsets of integers, author PDF, Section 6, p. 22, question on the linear upper error term.",
+        "prior_credit": "Szabó posed the linear upper-bound question and recorded a construction giving the matching quadratic lower bound up to a linear term. Jensen Kohlmeyer and Liam Kruer answered the question in Theorem 1.1 of their 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $N_1(n)$ be the maximum size of a family of distinct subsets of $\\{1,\\ldots,n\\}$ in which the intersection of any two distinct members is a nonempty arithmetic progression. Is it true that $N_1(n)\\le n^2/2+O(n)$ as $n\\to\\infty$? Equivalently, do there exist a real constant $C\\ge 0$ and a positive integer $n_0$ such that\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\n$$\nfor every integer $n\\ge n_0$?",
+          "title": "Szabó’s linear error question for arithmetic progression intersections in Erdős Problem 272",
+          "value": "This target records the sharper upper bound requested by Szabó for families whose pairwise intersections are nonempty arithmetic progressions. It fixes the scope of the later solution and makes the one-sided estimate available as a formal proposition."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $N_1(n)$ 为由 $\\{1,\\ldots,n\\}$ 的不同子集组成的集族的最大基数，其中任意两个不同成员的交集都是非空等差数列。当 $n\\to\\infty$ 时，是否有 $N_1(n)\\le n^2/2+O(n)$？等价地，是否存在实常数 $C\\ge 0$ 和正整数 $n_0$，使得对每个整数 $n\\ge n_0$ 都有\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\\ ?\n$$",
+          "title": "Erdős 第 272 题中 Szabó 的等差数列交集线性余项问题",
+          "value": "这一目标精确记录 Szabó 对两两交集为非空等差数列的集族所问的更强上界，并把后续解答所覆盖的单侧估计写成可核对的形式命题。"
+        }
+      }
+    }
+  }
 }
