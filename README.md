@@ -24,7 +24,7 @@ Location: Intersection properties of subsets of integers, author PDF, Section 6,
 
 Szabó posed the linear upper-bound question and recorded a construction giving the matching quadratic lower bound up to a linear term. Jensen Kohlmeyer and Liam Kruer answered the question in Theorem 1.1 of their 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided bound.
 
-Previous manuscript commit: `7df89582ac2955ee5e7e72f00af6bb01e27911b5`
+Previous manuscript commit: `bd0148b08b0a35037641769cf28a4678055116cc`
 
 ## 中文题名
 
