@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时底集为 {1}。空集作为单成员族的成员时，两两条件为空真。",
+      "clause": "ground-set",
+      "conclusion": "每个成员都属于该幂集，成员自身可为任意子集。",
+      "definitions": "Finset.Icc 1 n 是含端点的自然数区间，powerset 是它的全部子集。外层 Finset 保证成员不重复。",
+      "dependencies": "Mathlib 的 Finset、Finset.Icc 和 Finset.powerset。",
+      "hypotheses": "n 为正，正性由最终的阈值条件保证。",
+      "nonvacuity": "对任意正 n，单成员族 {{1}} 满足定义。",
+      "quantifiers": "每个给定规模 n 都从同一个底集取子集，集族由不同成员组成。",
+      "scope_and_credit": "对应 Szabó 的 Definition 1 和固定 Formal Conjectures 的 IsArithInterSet。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点可取长度 1 和公差 1。两点可取长度 2 和两点之差作为公差。",
+      "clause": "pairwise-intersection",
+      "conclusion": "每个被量化的交集都是非空等差数列。",
+      "definitions": "Set.Pairwise 量化不同成员。交集强制转换为自然数集合后应用 IsAPOfLength。",
+      "dependencies": "Mathlib 的 Set.Pairwise、Finset 交集和 Set.IsAPOfLength。",
+      "hypotheses": "成员位于底集幂集内，d≥1 与 l≥1 描述非空有限等差数列。",
+      "nonvacuity": "在 n≥3 时，{1,2}、{1,3} 和 {2,3} 组成的族满足两两条件，三者的总交集为空。",
+      "quantifiers": "每对不同成员都可以选自己的正整数长度 l。",
+      "scope_and_credit": "Szabó 的 Definition 1 要求两两交集。第 22 页提出的极值族公共点问题另有量词和结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族提供一个可行基数，底集幂集的大小上界覆盖每个族。",
+      "clause": "extremal-cardinality",
+      "conclusion": "erdos272MaxArithInterCard 返回 N₁(n) 对应的极值。",
+      "definitions": "可行基数集合包含 0，且有有限上界。它的自然数上确界即其最大元。",
+      "dependencies": "自然数 sSup、Finset.card 和有限幂集。Kohlmeyer–Kruer 的 max_is_attained 证明同一定义的最大值可达到。",
+      "hypotheses": "集族满足 erdos272IsArithInterSet。",
+      "nonvacuity": "每个正 n 的固定点构造给出至少 binom(n,2)+1 个成员。",
+      "quantifiers": "固定 n，对全部可行集族的自然数基数取上确界。",
+      "scope_and_credit": "Szabó 的 N₁ 与固定归档中的 Erdos272.maxArithInterCard 表示同一个极值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可把任意见证常数增至 max(C,0)，把阈值增至 max(n₀,1)。",
+      "clause": "constant-and-threshold",
+      "conclusion": "存在统一的 C 和 n₀，它们的取值独立于随后量化的 n。",
+      "definitions": "条件 0 ≤ C 与 1 ≤ n₀ 分别落实非负常数和正阈值。",
+      "dependencies": "实数与自然数的顺序，以及自然数到实数的强制转换。",
+      "hypotheses": "O(n) 的语境是自然数规模趋于无穷。",
+      "nonvacuity": "每个自然数阈值以上仍有无限多个正整数规模。",
+      "quantifiers": "先存在一个实常数 C，再存在一个自然数阈值 n₀，随后才量化 n。",
+      "scope_and_credit": "显式量词展开 Szabó 第 22 页的渐近上界。Kohlmeyer–Kruer Theorem 1.1 给出常数 30000。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇数规模仍使用实数中的 n²/2。阈值 n₀ 本身包含在量化范围内。",
+      "clause": "eventual-linear-upper-bound",
+      "conclusion": "最大基数不超过 n²/2 + Cn，方向与原问一致。",
+      "definitions": "最大基数和 n 都转为实数后才进行除法与乘法。",
+      "dependencies": "两侧估计给出差的绝对值上界，进而给出所需上侧。反向用 Szabó 构造的下界将两侧合并为 max(C,1/2)n 的绝对值界。",
+      "hypotheses": "底集规模达到阈值，极值来自全体符合两两交集条件的集族。",
+      "nonvacuity": "每个正规模都有可行集族。已知二次构造从下侧说明线性余项问题的尺度。",
+      "quantifiers": "对所有 n ≥ n₀ 断言同一上界。",
+      "scope_and_credit": "Szabó 第 22 页提出单侧原问。Kohlmeyer–Kruer Theorem 1.1 与 Bounty.target 分别提供书面与完整形式化解答。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c07ce9bd7e9da91cd1a1d0b698a44b5eccef88b35d42d052ac1c6b58ca9241b",
+  "repository": "lean4human/L4H-20261215-205442-C797-LinearErrorBoundForArithmeticProgressionIntersections",
+  "reviewer_operation": "site-review-Y0OHzw-H0w3YrwmgLcsgA6HQBYyFhZAR0rZRaStAAr8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "作者稿第 3 页 Definition 1 确定集族条件，第 22 页第 6 节明确询问 “Is it true that N₁ ≤ n²/2 + O(n)?”。同一版本的 Theorem 2.1 给出 n^(5/3)(log n)^3 量级的误差，原问的线性上界由后续的 Kohlmeyer–Kruer Theorem 1.1 完整回答。该定理以 C=30000 覆盖全部充分大的规模和所有符合条件的集族。固定 Lean 定理 Bounty.target 证明双侧线性误差，取绝对值不等式的上侧即可取得本站目标。原问署名和后续成果角色均已在同版管理员回读中保存。",
+  "source_digest": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad",
+  "target_id": "proposition"
+}
