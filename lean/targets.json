@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "2eec45d79cd6ee807c72ce2e0823dc85f8ab2e1bcdb375695e2c2969dcf1588c",
+      "target_digest": "0678fc732dd33c6f6b84e8c79de676419804f83bbbee2d5a4b5e8d63174fb736",
       "source": {
-        "revision": "bd0148b08b0a35037641769cf28a4678055116cc",
+        "revision": "c27abc3cc24637c7fb69a2b973323c9d2727b431",
         "path": "README.md",
-        "sha256": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad",
+        "sha256": "d9b58719f283491f724b8dd34bcbb105614060a28aabb6aa5561e71b93d0dab8",
         "authors": [
           "Tibor Szabó"
         ],
