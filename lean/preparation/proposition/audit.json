@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时底集为 {1}。允许空子集成为成员，例如只含空集的单成员集族。",
+      "clause": "ground-set",
+      "conclusion": "有限集族的集合与原文 Definition 1 所用的候选集族域一致。",
+      "definitions": "双层 Finset 表示由不同有限子集组成的集族。Finset.Icc 1 n 恰是底集 {1,…,n}。",
+      "dependencies": "Mathlib 的自然数、Finset 和有限闭区间。",
+      "hypotheses": "1 ≤ n₀ 与 n₀ ≤ n 保证底集规模为正。成员只须属于底集的幂集。",
+      "nonvacuity": "每个正整数 n 都容许空集族和只含 {1} 的集族。",
+      "quantifiers": "每个达到阈值的自然数 n 和每个有限集族 F 都受检。F 的每个成员 A 都须包含于从 1 到 n 的闭区间。",
+      "scope_and_credit": "Szabó 作者稿电子第 3 页 Definition 1 及第 1 页摘要。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "至多一个成员时异对条件真。空交集不合格，单点和任意二点交集均合格。",
+      "clause": "distinct-pair-intersections",
+      "conclusion": "每一对不同成员的交集都是非空等差数列，成员本身允许为任意子集。",
+      "definitions": "Finset 交集 A ∩ B 传给非空等差数列谓词。双向有序枚举与原文无序异对检验等价，因为交集对称。",
+      "dependencies": "Mathlib Finset 交集及本文件的等差数列谓词。",
+      "hypotheses": "两个成员不同且位于上述集族。全族可以没有共同点。",
+      "nonvacuity": "n≥3 时三个成员 {1,2}、{1,3}、{2,3} 两两交于单点，全族交集为空。",
+      "quantifiers": "每个 A、B 均须属于 F，并在 A ≠ B 时检验。每一对可各自选择等差数列见证。",
+      "scope_and_credit": "Szabó 作者稿电子第 3 页 Definition 1。Kohlmeyer–Kruer 第 1 页采用同一异对条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度 0 排除空集。长度 1 允许任意正公差，长度 2 取两点之差。",
+      "clause": "positive-step-progression",
+      "conclusion": "见证给出有限非空等差数列。反向取递增次序的首项、差及长度，多点时差为正，单点时按长度 1、公差 1 取见证。",
+      "definitions": "Finset.range 的像精确给出 a+jd 的全部取值。d>0 使索引单射，像的基数恰为 length。",
+      "dependencies": "Mathlib 的 Finset.range、Finset.image 和自然数算术。固定外部文件第 210–218 行及第 1084–1115 行给出与其 IsAPOfLength 表示相接的结果。",
+      "hypotheses": "长度和公差均为正。首项 a 由索引 0 取到，因此在底集内自然满足 1≤a≤n，整数首项在该域内可写成自然数。",
+      "nonvacuity": "例如 {2,4,6} 可用 a=2、d=2、length=3，{2} 可用 a=2、d=1、length=1。",
+      "quantifiers": "对每个被检的有限交集，分别存在首项 a、统一公差 d 和长度 length。索引遍历从 0 到 length−1 的自然数。",
+      "scope_and_credit": "对应 Szabó Definition 1 的非空等差数列。公差固定于一次见证所表示的数列，随交集而变。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集族给出基数 0 的可行值。底集有 n 个元素，可行基数至多 2^n。",
+      "clause": "extremal-cardinality",
+      "conclusion": "N₁(n) 的上界通过 |F|≤N₁(n) 推得所有 F 的上界。反向把全称命题应用于达到 N₁(n) 的集族即得最大值上界。",
+      "definitions": "原文的 N₁(n) 是这些 F 的最大基数。可行族是有限幂集的子族，且至少有空集族，故最大值达到。",
+      "dependencies": "有限幂集、自然数基数与实数不等式。外部固定证明第 23–51 行给出有界非空和达到最大值的对应引理。",
+      "hypotheses": "两种表述使用相同的可行族和同一个右端，且自然数基数嵌入实数保序。",
+      "nonvacuity": "固定一点并取包含该点且大小至多三的全部子集，得到基数为 n(n−1)/2+1 的可行族。",
+      "quantifiers": "固定一个满足阈值的 n 后，全称约束所有满足底集与异对条件的 F。对固定 n，上界右端与 F 无关。",
+      "scope_and_credit": "Szabó 的 N₁ 及其下界构造，见电子第 3 页。这里把最大值上界写成等价的集族全称上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 max(1,n₀) 和 max(0,C) 保持已有的最终上界。n 为奇数时二次项保留半整数。",
+      "clause": "eventual-linear-upper-bound",
+      "conclusion": "对所有受检集族给出 |F|≤n²/2+Cn，经达到最大值的集族得到所问单侧上界。其否证要求每个允许的 C、n₀ 都存在某个 n≥n₀ 和一个可行 F 严格超出该界，等价于否定原问。",
+      "definitions": "F.card 和 n 显式转为实数，实数除法给出 n²/2。",
+      "dependencies": "自然数阈值、实数算术和有限最大值达到性。与外部双侧估计等价时，用电子第 3 页的下界控制负偏差。",
+      "hypotheses": "常数与阈值对所有 n 和 F 一致。大小条件和两两交集条件完整沿用原文。",
+      "nonvacuity": "每个阈值都覆盖无穷多个正 n，每个 n 又都有上述二次规模的可行族。",
+      "quantifiers": "先选同一个非负实常数 C 和正自然数阈值 n₀，再对每个 n≥n₀ 及所有可行 F 约束其基数。",
+      "scope_and_credit": "Szabó 作者稿电子第 22 页第 6 节原问。Kohlmeyer–Kruer 定理 1.1 取 C=30000，固定 Lean 文件的 Bounty.target 给出双侧线性估计。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "107c0a0a4ac464d4bf022156b75b3883a27be06220c430f24d2f4ff7326cd7d0",
+  "repository": "lean4human/L4H-20261215-205442-C797-LinearErrorBoundForArithmeticProgressionIntersections",
+  "reviewer_operation": "site-review-2PGKtoJgBHlDiodSyc8a6dtUkJkDocJR2xQg1t4RQjM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第 6 节给出明确真假问题，Definition 1 给出完整可行族条件。对每个正 n，底集幂集有限，空族可行，因此最大基数达到。固定 C、n₀ 后，任取可行族由其基数至多 N₁(n) 得到全称上界。反向把全称上界用在达到最大值的族。命题等价给出两边否证的对应。第 3 页的固定点构造额外给出 N₁(n)≥n²/2−n/2+1，所问单侧上界因此推出绝对偏差至多 max(C,1/2)n。反过来双侧估计直接给出单侧上界。固定外部 Lean 证明第 149–204 行记录了这一桥接，最终第 12788–12789 行给出无额外结构假设的证明。",
+  "source_digest": "d9b58719f283491f724b8dd34bcbb105614060a28aabb6aa5561e71b93d0dab8",
+  "target_id": "proposition"
+}
