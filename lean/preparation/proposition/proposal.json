@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a family of distinct subsets of $\\{1,\\ldots,n\\}$",
+      "id": "ground-set",
+      "lean_fragment": "def erdos272IsArithInterSet (n : ℕ) (family : Finset (Finset ℕ)) : Prop :=\n  family ⊆ (Finset.Icc 1 n).powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the intersection of any two distinct members is a nonempty arithmetic progression",
+      "id": "pairwise-intersection",
+      "lean_fragment": "(SetLike.coe family).Pairwise fun A B ↦\n      ∃ l > 0, (SetLike.coe (A ∩ B)).IsAPOfLength l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $N_1(n)$ be the maximum size",
+      "id": "extremal-cardinality",
+      "lean_fragment": "noncomputable def erdos272MaxArithInterCard (n : ℕ) : ℕ :=\n  sSup {family.card | (family : Finset (Finset ℕ)) (_ : erdos272IsArithInterSet n family)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist a real constant $C\\ge 0$ and a positive integer $n_0$",
+      "id": "constant-and-threshold",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $N_1(n)\\le n^2/2+O(n)$ as $n\\to\\infty$? Equivalently, do there exist a real constant $C\\ge 0$ and a positive integer $n_0$ such that\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\n$$\nfor every integer $n\\ge n_0$?",
+      "id": "eventual-linear-upper-bound",
+      "lean_fragment": "∀ n : ℕ, n₀ ≤ n →\n      (erdos272MaxArithInterCard n : ℝ) ≤ (n : ℝ) ^ 2 / 2 + C * (n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd0148b08b0a35037641769cf28a4678055116cc",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes Szabó’s one-sided question with an explicit uniform constant and threshold for the maximum over all admissible families.",
+      "credit": "Tibor Szabó posed the upper-bound question in 1999. Jensen Kohlmeyer and Liam Kruer answered it in Theorem 1.1 of their September 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided estimate.",
+      "motivation": "Szabó’s construction reaches the quadratic leading term up to a linear deficit. He asked whether a single linear upper error bound holds for every sufficiently large ground set.",
+      "statement": "For a positive integer $n$, let $N_1(n)$ be the maximum size of a family of distinct subsets of $\\{1,\\ldots,n\\}$ in which the intersection of any two distinct members is a nonempty arithmetic progression. Is it true that $N_1(n)\\le n^2/2+O(n)$ as $n\\to\\infty$? Equivalently, do there exist a real constant $C\\ge 0$ and a positive integer $n_0$ such that\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\n$$\nfor every integer $n\\ge n_0$?",
+      "title": "Szabó’s linear error question for arithmetic progression intersections in Erdős Problem 272"
+    },
+    "zh": {
+      "contribution": "本站将 Szabó 的单侧提问写成 Lean 命题，显式固定统一常数和起始规模，并对全部符合交集条件的集族取最大值。",
+      "credit": "Tibor Szabó 于 1999 年提出这个上界问题。Jensen Kohlmeyer 与 Liam Kruer 在 2026 年 9 月稿的定理 1.1 中给出肯定答案，并提供了等价双侧估计的完整 Lean 证明。",
+      "motivation": "Szabó 的构造说明，最大规模至少达到二次主项减去一个线性项。他追问，底集充分大时，能否用同一个线性误差给出上界。",
+      "statement": "对正整数 $n$，令 $N_1(n)$ 为由 $\\{1,\\ldots,n\\}$ 的不同子集组成的集族的最大基数，其中任意两个不同成员的交集都是非空等差数列。当 $n\\to\\infty$ 时，是否有 $N_1(n)\\le n^2/2+O(n)$？等价地，是否存在实常数 $C\\ge 0$ 和正整数 $n_0$，使得对每个整数 $n\\ge n_0$ 都有\n$$\nN_1(n)\\le \\frac{n^2}{2}+Cn\\ ?\n$$",
+      "title": "Erdős 第 272 题中 Szabó 的等差数列交集线性余项问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-205442-C797-LinearErrorBoundForArithmeticProgressionIntersections",
+  "review_scope": {
+    "boundary_cases": "单点和任意两点集合都满足等差数列条件。成员数至多为一时，两两条件为空真。正阈值排除 n=0，实数除法保留奇数 n 的半整数主项。",
+    "correspondence": {
+      "conclusion": "存在实数 C ≥ 0 和正整数 n₀，使每个 n ≥ n₀ 的最大基数至多 n²/2 + Cn。C 和 n₀ 一次选定。",
+      "correspondence": "英语和中文都把原文的单侧渐近问句展开为统一常数和阈值。已知 N₁(n) ≥ n²/2 − n/2 + 1，因此单侧上界等价于以 n²/2 为主项的双侧线性误差估计。",
+      "definitions": "Lean 用自然数闭区间的有限幂集表示可选子集，以 Finset 表示无重复成员的集族，并对满足两两非空等差交集条件的集族基数取自然数上确界。",
+      "hypotheses": "底集为从 1 到 n 的整数，n 为正。任意两个不同成员的交集都是非空等差数列。成员本身可以是底集的任意子集。",
+      "reviewer": "site-review-Y0OHzw-H0w3YrwmgLcsgA6HQBYyFhZAR0rZRaStAAr8",
+      "scope": "审查覆盖 Szabó 的线性上界子问。E272 的逐规模精确极值、同段关于极值族公共点的独立提问，以及假定公共点的星形特例各有各的量词和结论。",
+      "source_statement": "Szabó 的作者稿第 6 节电子第 22 页接续上一页的段落直接问 N₁ 是否有 n²/2 + O(n) 的上界。正文定义见电子第 3 页 Definition 1。"
+    },
+    "dependencies": "冻结目标导入 Mathlib。用于对照的 Formal Conjectures 定义与冻结稿一致。Szabó 的下界构造用于对照外部双侧解答。",
+    "domains": "底集规模和等差数列长度为自然数，集族为有限的有限子集族，比较在实数上进行。",
+    "nonvacuity": "空族保证每个 n 的可行基数集合非空，有限幂集给出统一于该 n 的有限上界。对每个正 n，通过固定一点且大小至多为三的子集族给出二次量级的可行例。",
+    "preparer": "site-publication-bd0148b08b0a35037641769cf28a4678055116cc",
+    "reviewer": "site-review-Y0OHzw-H0w3YrwmgLcsgA6HQBYyFhZAR0rZRaStAAr8",
+    "source_sha256": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad",
+    "target_digest": "2eec45d79cd6ee807c72ce2e0823dc85f8ab2e1bcdb375695e2c2969dcf1588c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tibor Szabó"
+    ],
+    "locator": "Intersection properties of subsets of integers, author PDF, Section 6, p. 22, question on the linear upper error term.",
+    "path": "README.md",
+    "prior_credit": "Szabó posed the linear upper-bound question and recorded a construction giving the matching quadratic lower bound up to a linear term. Jensen Kohlmeyer and Liam Kruer answered the question in Theorem 1.1 of their 2026 manuscript and supplied a complete Lean proof of the equivalent two-sided bound.",
+    "revision": "bd0148b08b0a35037641769cf28a4678055116cc",
+    "sha256": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad"
+  },
+  "source_digest": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad",
+  "sources": {
+    "README.md": {
+      "sha256": "e46fc0715b00dc9f0040d96d0ec6c85c7333268cc06d60e25a42af1d2dbfdbad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe family predicate and extremal cardinality follow Formal Conjectures,\nErdosProblems/272.lean, licensed under Apache-2.0.\n-/\n\ndef erdos272IsArithInterSet (n : ℕ) (family : Finset (Finset ℕ)) : Prop :=\n  family ⊆ (Finset.Icc 1 n).powerset ∧\n    (SetLike.coe family).Pairwise fun A B ↦\n      ∃ l > 0, (SetLike.coe (A ∩ B)).IsAPOfLength l\n\nnoncomputable def erdos272MaxArithInterCard (n : ℕ) : ℕ :=\n  sSup {family.card | (family : Finset (Finset ℕ)) (_ : erdos272IsArithInterSet n family)}\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧\n    ∀ n : ℕ, n₀ ≤ n →\n      (erdos272MaxArithInterCard n : ℝ) ≤ (n : ℝ) ^ 2 / 2 + C * (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "2eec45d79cd6ee807c72ce2e0823dc85f8ab2e1bcdb375695e2c2969dcf1588c"
+  },
+  "target_id": "proposition"
+}
